@@ -20,4 +20,5 @@ export const validateProduct = (product) => {
     if (!product.image.trim()) {
         errors.image = "Debes seleccionar una imagen*"
     }
+    return errors;
 }
