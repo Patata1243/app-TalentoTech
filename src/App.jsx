@@ -1,5 +1,5 @@
 import "./App.css";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { ItemDetailContainer } from "./components/ItemDetailContainer/ItemDetailContainer.page";
 import { ItemListContainer } from "./components/ItemListContainer/ItemListContainer.page";
 import { CartView } from "./components/Cart/CartView.page";
@@ -14,6 +14,7 @@ import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
 import { ProductSuccess } from "./components/adminComponents/ProductSuccess";
 import { ProductFormContainer } from "./components/adminComponents/ProductForm/ProductFormContainer";
 import { Login } from "./components/Login/Login";
+import { Dashboard } from "./components/adminComponents/Dashboard/Dashboard";
 
 export function App() {
   return (
@@ -28,9 +29,11 @@ export function App() {
           <Route path="/about" element={<About />} />
           <Route path="/product/:id" element={<ItemDetailContainer />} />
           <Route path="/product/:category" element={<ItemListContainer />} />
-          <Route path="/login" element={<Login />} />
           <Route path="/register" element={<SignUp />} />
         </Route>
+
+        
+        <Route path="/admin/login" element={<Login />} />
 
         <Route
           path="/admin"
@@ -40,6 +43,8 @@ export function App() {
             </ProtectedRoute>
           }
         >
+          <Route index element={<Navigate to={"dashboard"} />} />
+          <Route path="dashboard" element={<Dashboard />}></Route>
           <Route path="products/new" element={<ProductFormContainer />} />
           <Route path="products/success/:id" element={<ProductSuccess />} />
         </Route>
