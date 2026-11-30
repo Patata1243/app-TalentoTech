@@ -1,8 +1,8 @@
 import { Navigate } from "react-router-dom";
-import { AuthProvider } from "../../context/AuthContext";
+import { AuthContext } from "../../context/AuthContext";
 
 export const ProtectedRoute = ({ children }) => {
-  const { user, loading } = AuthProvider();
+  const { user, loading } = AuthContext();
 
   if (loading) return <p>Cargando...</p>;
 
