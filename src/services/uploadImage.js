@@ -1,4 +1,4 @@
-const { VITE_KENTAPI_KEY, VITE_BASE_URL } = import.meta.env
+const { VITE_KENTAPI_KEY, VITE_KENTAPI_BASE_URL } = import.meta.env
 
 export const uploadImage = async (file) => {
     const formData = new FormData();
@@ -8,7 +8,7 @@ export const uploadImage = async (file) => {
     h.append("Authorization", "Bearer " + VITE_KENTAPI_KEY);
 
     try {
-        const response = await fetch(VITE_BASE_URL + '/imagenes', {
+        const response = await fetch(VITE_KENTAPI_BASE_URL + '/imagenes', {
             method: "POST",
             headers: h,
             body: formData,
@@ -20,7 +20,7 @@ export const uploadImage = async (file) => {
 
         const data = await response.json();
 
-        return VITE_BASE_URL + data.url;
+        return VITE_KENTAPI_BASE_URL + data.url;
     } catch (error) {
         console.error("Error en la KENTAPI:", error);
         throw error;

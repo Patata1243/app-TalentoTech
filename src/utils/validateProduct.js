@@ -17,8 +17,5 @@ export const validateProduct = (product) => {
         errors.category = "La categoría es obligatoria*"
     }
 
-    if (!product.image.trim()) {
-        errors.image = "Debes seleccionar una imagen*"
-    }
     return errors;
 }
