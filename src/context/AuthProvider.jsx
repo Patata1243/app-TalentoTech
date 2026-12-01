@@ -28,7 +28,7 @@ export const AuthProvider = ({ children }) => {
     return signInWithEmailAndPassword(auth, email, password);
   };
   const logout = () => {
-    signOut(auth);
+    return signOut(auth);
   };
 
   // users
@@ -53,7 +53,7 @@ export const AuthProvider = ({ children }) => {
 
   const value = {
     user,
-    //    loading,
+    loading,
     signup,
     login,
     logout,
