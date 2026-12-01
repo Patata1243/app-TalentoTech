@@ -16,7 +16,6 @@ export const ProductFormContainer = () => {
     categoria: "",
     descripcion: "",
     imagen: "",
-    id: "",
   });
 
   const handleChange = (e) => {
