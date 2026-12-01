@@ -11,10 +11,12 @@ export const ProductFormContainer = () => {
   const [errors, setErrors] = useState({});
   const [file, setFile] = useState(null);
   const [product, setProduct] = useState({
-    name: "",
-    price: "",
-    category: "",
-    description: "",
+    nombre: "",
+    precio: "",
+    categoria: "",
+    descripcion: "",
+    imagen: "",
+    id: "",
   });
 
   const handleChange = (e) => {
@@ -49,7 +51,7 @@ export const ProductFormContainer = () => {
       };
 
       const id = await createProduct(productData);
-      setProduct({ name: "", price: "", category: "", description: "" });
+      setProduct({ nombre: "", precio: "", categoria: "", descripcion: "" });
       setFile(null);
 
       navigate("admin/products/success/" + id, { replace: true });
