@@ -15,6 +15,7 @@ import { ProductSuccess } from "./components/adminComponents/ProductSuccess";
 import { ProductFormContainer } from "./components/adminComponents/ProductForm/ProductFormContainer";
 import { Login } from "./components/Login/Login";
 import { Dashboard } from "./components/adminComponents/Dashboard/Dashboard";
+import { ProductAdminList } from "./components/adminComponents/ProductAdminList";
 
 export function App() {
   return (
@@ -45,7 +46,9 @@ export function App() {
         >
           <Route index element={<Navigate to={"dashboard"} />} />
           <Route path="dashboard" element={<Dashboard />}></Route>
+          <Route path="products" element={<ProductAdminList />} />
           <Route path="products/new" element={<ProductFormContainer />} />
+          <Route path="products/edit/:id" element={<ProductFormContainer />} />
           <Route path="products/success/:id" element={<ProductSuccess />} />
         </Route>
       </Routes>

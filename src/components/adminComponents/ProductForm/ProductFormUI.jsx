@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export const ProductFormUI = ({
   product,
   errors,
@@ -9,7 +11,7 @@ export const ProductFormUI = ({
   return (
     <section>
       <form className="product-form" onSubmit={onSubmit}>
-        <h2>Agregar producto</h2>
+        <h2>Datos del producto</h2>
 
         <div>
           <label>
@@ -79,6 +81,8 @@ export const ProductFormUI = ({
 
         {errors.general && <p className="error">{errors.general}</p>}
       </form>
+      
+        <button className="" to><Link to="/admin/products">Cancelar</Link></button>
     </section>
   );
 };
