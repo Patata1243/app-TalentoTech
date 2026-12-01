@@ -1,21 +1,24 @@
 export const validateProduct = (product) => {
     const errors = {};
 
-    if (!product.name.trim()) {
-        errors.name = "El nombre es obligatorio*";
+    if (!product.nombre.trim()) {
+        errors.nombre = "El nombre es obligatorio*";
     }
 
-    if (!product.price || product.price <= 0) {
-        errors.price = "El precio debe ser mayor a 0*";
+    if (!product.precio || product.precio <= 0) {
+        errors.precio = "El precio debe ser mayor a 0*";
     }
 
-    if (!product.description.trim()) {
-        errors.description = "La descripción es obligatoria*"
+    if (!product.descripcion.trim()) {
+        errors.descripcion = "La descripción es obligatoria*"
     }
 
-    if (!product.category.trim()) {
-        errors.category = "La categoría es obligatoria*"
+    if (!product.categoria.trim()) {
+        errors.categoria = "La categoría es obligatoria*"
     }
 
+    if (!product.file && !product.imagen) {
+        errors.file = "La imagen es obligatoria*";
+    }
     return errors;
 }

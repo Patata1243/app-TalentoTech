@@ -45,15 +45,15 @@ export const ProductFormContainer = () => {
 
       const productData = {
         ...product,
-        price: Number(product.price),
-        image: imageURL,
+        precio: Number(product.precio),
+        imagen: imageURL,
       };
 
       const id = await createProduct(productData);
       setProduct({ nombre: "", precio: "", categoria: "", descripcion: "" });
       setFile(null);
 
-      navigate("admin/products/success/" + id, { replace: true });
+      navigate("/admin/products/success/" + id, { replace: true });
     } catch (error) {
       setErrors({ general: error.mesage });
     } finally {

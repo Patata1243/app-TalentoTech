@@ -1,4 +1,4 @@
-import { addDoc, collection, doc, getDoc, getDocs } from "firebase/firestore"
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, updateDoc } from "firebase/firestore"
 import { db } from "../firebase/config"
 
 const productsRef = collection(db, "products");
@@ -8,8 +8,8 @@ export const getProducts = async () => {
     try {
         const snapshot = await getDocs(productsRef);
 
-        const productsFormat = snapshot.docs.map((doc) => {
-            return { id: doc.id, ...doc.data() };
+        const productsFormat = snapshot.docs.map((productDoc) => {
+            return { id: productDoc.id, ...productDoc.data() };
         });
 
         return productsFormat;
@@ -22,8 +22,8 @@ export const getProducts = async () => {
 
 export const getProductById = async (id) => {
     try {
-        const productsRef = doc(productsRef, id);
-        const snapshot = await getDoc(productsRef);
+        const productRef = doc(productsRef, id);
+        const snapshot = await getDoc(productRef);
 
         if (snapshot.exists()) {
             const product = { id: snapshot.id, ...snapshot.data() };
@@ -47,3 +47,24 @@ export const createProduct = async (productData) => {
         throw error;
     }
 }
+
+export const updateProduct = async (id, productData) => {
+    try {
+        const productRef = doc(productsRef, id);
+        await updateDoc(productRef, productData);
+    } catch (error) {
+        console.error("Error al actualizar el producto:", error);
+        throw error;
+    }
+
+};
+
+export const deleteProduct = async (id) => {
+    try {
+        const productRef = doc(productsRef, id);
+        await deleteDoc(productRef);
+    } catch (error) {
+        console.error("Error al eliminar el producto:", error);
+        throw error;
+    }
+};

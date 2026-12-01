@@ -8,12 +8,8 @@ export const DashboardActions = () => {
         Cargar Producto
         </Link>
 
-        <Link to="#">
-        Modificar Producto
-        </Link>
-
-        <Link to="#">
-        Eliminar Producto
+        <Link to="/admin/products">
+        Administrar Productos
         </Link>
     </div>)
 }

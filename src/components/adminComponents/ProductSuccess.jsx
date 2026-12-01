@@ -11,7 +11,8 @@ export const ProductSuccess = () => {
       </div>
       <div>
         <h2>
-          <Link to="/admin">Cargar otro producto</Link>
+          <Link to="/admin/products/new">Cargar otro producto</Link>
+          <Link to="/admin/dashboard">Volver al panel</Link>
         </h2>
       </div>
     </section>

@@ -16,11 +16,11 @@ export const ProductFormUI = ({
             Nombre:
             <input
               type="text"
-              name="name"
-              value={product.name}
+              name="nombre"
+              value={product.nombre}
               onChange={onChange}
             />
-            {errors.name && <p className="error">{errors.name}</p>}
+            {errors.nombre && <p className="error">{errors.nombre}</p>}
           </label>
         </div>
 
@@ -29,12 +29,12 @@ export const ProductFormUI = ({
             Precio:
             <input
               type="number"
-              name="price"
-              value={product.price}
+              name="precio"
+              value={product.precio}
               onChange={onChange}
               min="0"
             />
-            {errors.price && <p className="error">{errors.price}</p>}
+            {errors.precio && <p className="error">{errors.precio}</p>}
           </label>
         </div>
 
@@ -43,11 +43,11 @@ export const ProductFormUI = ({
             Categoría:
             <input
               type="text"
-              name="category"
-              value={product.category}
+              name="categoria"
+              value={product.categoria}
               onChange={onChange}
             />
-            {errors.category && <p className="error">{errors.category}</p>}
+            {errors.categoria && <p className="error">{errors.categoria}</p>}
           </label>
         </div>
 
@@ -55,12 +55,12 @@ export const ProductFormUI = ({
           <label>
             Descripción:
             <textarea
-              name="description"
-              value={product.description}
+              name="descripcion"
+              value={product.descripcion}
               onChange={onChange}
             />
-            {errors.description && (
-              <p className="error">{errors.description}</p>
+            {errors.descripcion && (
+              <p className="error">{errors.descripcion}</p>
             )}
           </label>
         </div>
