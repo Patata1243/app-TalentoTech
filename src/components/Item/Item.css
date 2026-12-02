@@ -20,11 +20,7 @@
   }
 
   .product-info {
-    .product-title {
-    }
-    .product-category {
-    }
-    .product-description {
+  .product-description {
       font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
     }
   }

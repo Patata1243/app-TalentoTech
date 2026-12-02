@@ -48,10 +48,10 @@ export const ProductAdminList = () => {
   }
 
   return (
-    <section>
-      <h2>Administrar productos</h2>
+    <section className="bg-gray-700 border-4 border-blue-950 p-4 space-y-8">
+      <h2 className="text-lg font-semibold">Administrar productos</h2>
 
-      <button
+      <button className="text-lg font-semibold"
         onClick={() => navigate("/admin/products/new")}
       >
         Crear producto
@@ -63,7 +63,7 @@ export const ProductAdminList = () => {
         <p>No hay productos registrados.</p>
       ) : (
         products.map((product) => (
-          <article key={product.id}>
+          <article key={product.id} >
 
             <img
               src={product.imagen}
@@ -77,7 +77,7 @@ export const ProductAdminList = () => {
 
             <p>Categoría: {product.categoria}</p>
 
-            <button
+            <button className="text-lg font-semibold p-2 border-2"
               onClick={() =>
                 navigate(`/admin/products/edit/${product.id}`)
               }
@@ -85,7 +85,7 @@ export const ProductAdminList = () => {
               Editar
             </button>
 
-            <button
+            <button className="text-lg font-semibold p-2 border-2"
               onClick={() => handleDelete(product.id)}
             >
               Borrar

@@ -10,25 +10,25 @@ export const ProductFormUI = ({
 }) => {
   return (
     <section>
-      <form className="product-form" onSubmit={onSubmit}>
-        <h2>Datos del producto</h2>
+      <form className="bg-gray-700 border-4 border-blue-950 p-4 space-y-8" onSubmit={onSubmit}>
+        <h2 className="text-sm font-medium">Datos del producto.</h2>
 
         <div>
           <label>
-            Nombre:
+            Nombre: 
             <input
               type="text"
               name="nombre"
               value={product.nombre}
               onChange={onChange}
             />
-            {errors.nombre && <p className="error">{errors.nombre}</p>}
+            {errors.nombre && <p>{errors.nombre}</p>}
           </label>
         </div>
 
         <div>
           <label>
-            Precio:
+            Precio: 
             <input
               type="number"
               name="precio"
@@ -36,7 +36,7 @@ export const ProductFormUI = ({
               onChange={onChange}
               min="0"
             />
-            {errors.precio && <p className="error">{errors.precio}</p>}
+            {errors.precio && <p>{errors.precio}</p>}
           </label>
         </div>
 
@@ -49,7 +49,7 @@ export const ProductFormUI = ({
               value={product.categoria}
               onChange={onChange}
             />
-            {errors.categoria && <p className="error">{errors.categoria}</p>}
+            {errors.categoria && <p>{errors.categoria}</p>}
           </label>
         </div>
 
@@ -62,7 +62,7 @@ export const ProductFormUI = ({
               onChange={onChange}
             />
             {errors.descripcion && (
-              <p className="error">{errors.descripcion}</p>
+              <p>{errors.descripcion}</p>
             )}
           </label>
         </div>
@@ -75,14 +75,18 @@ export const ProductFormUI = ({
           </label>
         </div>
 
-        <button className="" type="submit" disabled={loading}>
+        <button className="text-lg font-semibold p-2 border-2" type="submit" disabled={loading}>
           {loading ? "Guardando producto..." : "Guardar"}
         </button>
+
+        <button className="text-lg font-semibold p-2 border-2" type="button">
+          <Link to="/admin/products">Cancelar</Link>
+          </button>
 
         {errors.general && <p className="error">{errors.general}</p>}
       </form>
       
-        <button className="" to><Link to="/admin/products">Cancelar</Link></button>
+        
     </section>
   );
 };

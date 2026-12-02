@@ -1,9 +1,6 @@
 import { createContext, useContext } from "react";
-//------------------------------------------ Creamos Contexto
 
 export const CartContext = createContext();
-
-//------------------------------------------ Custom Hook
 
 export const useCart = () => {
   const context = useContext(CartContext);

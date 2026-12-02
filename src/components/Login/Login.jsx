@@ -29,9 +29,9 @@ export const Login = () => {
   };
 
   return (
-    <div>
-      <h2>Iniciar Sesión</h2>
-      <form onSubmit={handleLogin}>
+    <div className="bg-gray-700 border-4 border-blue-950 p-4 space-y-2">
+      <h2 className="text-sm font-medium">Iniciar Sesión</h2>
+      <form  onSubmit={handleLogin}>
         <input
           type="email"
           placeholder="Correo electrónico"

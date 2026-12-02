@@ -37,7 +37,7 @@ export const SignUp = () => {
   };
   return (
     <div className="auth-container">
-      <h2>Crear una nueva cuenta</h2>
+      <h2 className="text-sm font-medium">Crear una nueva cuenta</h2>
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label>Correo Electrónico</label>
@@ -55,7 +55,7 @@ export const SignUp = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            placeholder="La contraseña debe de contener mínimo 6 caracteres"
+            placeholder="Mín. 6 caracteres"
           />
         </div>
         {error && <p className="error-message">{error}</p>}
